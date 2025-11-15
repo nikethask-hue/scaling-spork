@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Portu-Ease • Jogos de Português</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
+      background: radial-gradient(circle at top left, #fdf5ff, #f3fbff);
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+      color: #263143;
+    }
+
+    .page {
+      max-width: 900px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffbdd2, #ffe9a3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      color: #5d6a80;
+    }
+
+    .tag {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #d7f7e3, #f7fff4);
+      font-size: 0.8rem;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      white-space: nowrap;
+    }
+
+    h1 {
+      font-size: clamp(1.7rem, 3vw, 2.1rem);
+      margin: 0 0 6px;
+    }
+
+    .highlight {
+      background: linear-gradient(120deg, #ff9fb8, #ffa6a6, #ffc78d);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: #5d6a80;
+      margin-bottom: 10px;
+      max-width: 520px;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px dashed rgba(0, 0, 0, 0.07);
+      font-size: 0.78rem;
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .hero-note {
+      font-size: 0.8rem;
+      color: #5d6a80;
+      margin-bottom: 14px;
+    }
+
+    .btn-main {
+      border: none;
+      border-radius: 999px;
+      padding: 9px 15px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ff9fb8, #ffc78d);
+      box-shadow: 0 8px 18px rgba(255, 163, 179, 0.6);
+      cursor: pointer;
+      margin-right: 8px;
+    }
+
+    .btn-main:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 0.85rem;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      background: rgba(255, 255, 255, 0.95);
+      cursor: pointer;
+    }
+
+    .section-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 16px 0 4px;
+    }
+
+    .section-sub {
+      font-size: 0.8rem;
+      color: #5d6a80;
+      margin-bottom: 8px;
+    }
+
+    /* LEVELS */
+    .levels {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .level-card {
+      border-radius: 16px;
+      padding: 9px 11px;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      cursor: pointer;
+      font-size: 0.85rem;
+      text-align: left;
+      transition: 0.2s;
+    }
+
+    .level-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .level-age-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2px;
+    }
+
+    .level-age {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .level-emoji {
+      font-size: 1.2rem;
+    }
+
+    .level-extra {
+      font-size: 0.78rem;
+      color: #5d6a80;
+    }
+
+    /* GAMES */
+    .games {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .game-card {
+      border-radius: 16px;
+      padding: 9px 11px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .game-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.09);
+    }
+
+    .game-preterito { background: linear-gradient(135deg, #b5f5dd, #ecfff6); }
+    .game-imperativo { background: linear-gradient(135deg, #d9d2ff, #f5f1ff); }
+    .game-vocab { background: linear-gradient(135deg, #ffeaa7, #fffaf0); }
+    .game-dialogos { background: linear-gradient(135deg, #ffb6d9, #fff1f7); }
+
+    .game-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .game-title {
+      font-weight: 700;
+    }
+
+    .game-emoji {
+      font-size: 1.3rem;
+    }
+
+    .game-sub {
+      font-size: 0.78rem;
+      color: #4c566a;
+      margin-bottom: 4px;
+    }
+
+    .game-example {
+      font-size: 0.76rem;
+      font-style: italic;
+    }
+
+    footer {
+      margin-top: 16px;
+      font-size: 0.74rem;
+      color: #5d6a80;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .link {
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      cursor: pointer;
+    }
+
+    @media (max-width: 700px) {
+      .page {
+        padding: 14px;
+      }
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <header>
+      <div class="brand">
+        <div class="logo">🇵🇹</div>
+        <div>
+          <div class="brand-title">Portu-Ease</div>
+          <div class="brand-sub">Jogos simples para começar português do zero</div>
+        </div>
+      </div>
+      <div class="tag">Nível iniciante (A0–A1)</div>
+    </header>
+
+    <section>
+      <h1>
+        Aprende português com
+        <span class="highlight">jogos rápidos e coloridos</span>.
+      </h1>
+      <p class="subtitle">
+        Escolhe a tua idade e pratica
+        <strong>pretérito</strong>, <strong>imperativo</strong> e vocabulário real de Portugal.
+      </p>
+
+      <div class="pills">
+        <div class="pill">🧸 7–9 anos • palavras simples</div>
+        <div class="pill">🎯 10–12 anos • frases completas</div>
+        <div class="pill">⚡ 13–15 • diálogos rápidos</div>
+        <div class="pill">☕ Adultos • frases do dia a dia</div>
+      </div>
+
+      <div style="margin-bottom:8px;">
+        <button class="btn-main" onclick="document.getElementById('levels').scrollIntoView({behavior:'smooth'});">
+          Começar ▶
+        </button>
+        <button class="btn-ghost" onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'});">
+          Ver jogos
+        </button>
+      </div>
+
+      <div class="hero-note">
+        5 minutos por dia já ajudam — perfeito para pausa de estudo ou café ☕
+      </div>
+    </section>
+
+    <!-- AGE LEVELS -->
+    <section id="levels">
+      <div class="section-title">1. Escolhe a tua idade</div>
+      <div class="section-sub">Isto ajuda a escolher o tipo de frases.</div>
+
+      <div class="levels">
+        <div class="level-card">
+          <div class="level-age-row">
+            <span class="level-age">7–9 anos</span>
+            <span class="level-emoji">🧸</span>
+          </div>
+          <div class="level-extra">Palavras, cores e comandos simples.</div>
+        </div>
+
+        <div class="level-card">
+          <div class="level-age-row">
+            <span class="level-age">10–12 anos</span>
+            <span class="level-emoji">🎯</span>
+          </div>
+          <div class="level-extra">Frases completas, perguntas e respostas.</div>
+        </div>
+
+        <div class="level-card">
+          <div class="level-age-row">
+            <span class="level-age">13–15 anos</span>
+            <span class="level-emoji">⚡</span>
+          </div>
+          <div class="level-extra">Diálogos curtos, verbos e desafios.</div>
+        </div>
+
+        <div class="level-card">
+          <div class="level-age-row">
+            <span class="level-age">Adulto iniciante</span>
+            <span class="level-emoji">☕</span>
+          </div>
+          <div class="level-extra">Frases úteis para viver em Portugal.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAMES -->
+    <section id="games">
+      <div class="section-title">2. Escolhe o jogo de hoje</div>
+      <div class="section-sub">Agora clica num jogo para abrir.</div>
+
+      <div class="games">
+        <a class="game-card game-preterito" href="preterito.html">
+          <div class="game-title-row">
+            <span class="game-title">Pretérito perfeito</span>
+            <span class="game-emoji">⏳</span>
+          </div>
+          <div class="game-sub">Frases sobre ontem e “coisas que já fizeste”.</div>
+          <div class="game-example">
+            Ex.: Ontem <strong>comi</strong> pizza. Já <strong>fui</strong> a Lisboa.
+          </div>
+        </a>
+
+        <a class="game-card game-imperativo" href="imperativo.html">
+          <div class="game-title-row">
+            <span class="game-title">Imperativo</span>
+            <span class="game-emoji">🗣️</span>
+          </div>
+          <div class="game-sub">Comandos e pedidos educados em português.</div>
+          <div class="game-example">
+            Ex.: <strong>Vem</strong> jogar comigo! <strong>Fala</strong> mais devagar.
+          </div>
+        </a>
+
+        <a class="game-card game-vocab" href="vocab.html">
+          <div class="game-title-row">
+            <span class="game-title">Vocabulário do café</span>
+            <span class="game-emoji">🥐</span>
+          </div>
+          <div class="game-sub">Palavras para pastelaria e bebidas.</div>
+          <div class="game-example">
+            Ex.: Um <strong>galão</strong> e um <strong>pastel de nata</strong>, por favor.
+          </div>
+        </a>
+
+        <a class="game-card game-dialogos" href="dialogos.html">
+          <div class="game-title-row">
+            <span class="game-title">Mini diálogos</span>
+            <span class="game-emoji">💬</span>
+          </div>
+          <div class="game-sub">Conversas muito simples, com respostas.</div>
+          <div class="game-example">
+            Ex.: “Olá! Tudo bem?” — “<strong>Estou bem, obrigado!</strong>”
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <span>Portu-Ease • Feito para principiantes em português.</span>
+      <span class="link" onclick="window.scrollTo({top:0,behavior:'smooth'});">Voltar ao topo ↑</span>
+    </footer>
+  </main>
+</body>
+</html>
